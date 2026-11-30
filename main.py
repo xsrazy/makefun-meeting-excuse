@@ -73,6 +73,13 @@ swap beats a punchline everyone sees coming; vs 5, an escalating
 two-beat joke beats a single dry beat; vs 6, a fresh premise beats
 a cat joke heard a hundred times; vs 7, a joke that twists twice
 beats an appliance gag that never twists.
+
+Revision note (coordinator, after the builder's first draft): the
+draft's gate checked length and shape but never checked that the
+line actually contains words, so a line of pure digits and
+punctuation could have passed while not being an excuse at all;
+validate() now requires at least one letter. The winning line
+itself is unchanged: the revision only hardens the gate around it.
 """
 
 import os
@@ -95,6 +102,8 @@ def validate(text: str) -> None:
         raise SystemExit("entry must be a single line")
     if "\u2014" in text:
         raise SystemExit("entry must not contain an em dash")
+    if not any(ch.isalpha() for ch in text):
+        raise SystemExit("entry must contain at least one letter")
     if text != text.strip():
         raise SystemExit("entry must not have leading or trailing whitespace")
 
